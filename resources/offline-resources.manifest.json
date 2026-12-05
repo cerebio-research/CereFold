@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "cerefold-offline-resources",
+  "version": "v1",
+  "contains_checkpoints": false,
+  "files": {
+    "mol1/common/components.cif": {
+      "bytes": 518765615,
+      "sha256": "64f53e4d72c8f919d9d2afd34183df7c0b6211929dfe0eeb865fad82cd1374d5"
+    },
+    "mol1/common/components.cif.rdkit_mol.pkl": {
+      "bytes": 149618245,
+      "sha256": "b59c9ec2ee52b8e695d8669096d0496933ff374b8bf7d2e56025387d22df863a"
+    },
+    "mol1/common/obsolete_to_successor.json": {
+      "bytes": 82029,
+      "sha256": "1bf12b00e56822e90891f5b352232dad4a13a660e89399423e0dc85b22102661"
+    },
+    "mol1/common/release_date_cache.json": {
+      "bytes": 13015253,
+      "sha256": "0020fbfb2881cee7c21f2d9136569c371b9cf2939e54dea312afcbd3ba50d188"
+    },
+    "tinyprot/ccd.lmdb/data.mdb": {
+      "bytes": 220037120,
+      "sha256": "7b807e8015e90b948190e318f614c70f75547d0aed255a7405e4e114fb839ed2"
+    },
+    "tinyprot/taxonomy.lmdb/data.mdb": {
+      "bytes": 12288,
+      "sha256": "114f20e7546f6afa1c5488a91ad9dc0cd8333221c08ce8082df19a4da001fe9c"
+    }
+  }
+}

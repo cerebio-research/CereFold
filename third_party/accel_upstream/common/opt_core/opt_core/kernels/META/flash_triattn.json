@@ -1,0 +1,1 @@
+{"exports": {}, "kind": "module", "license": "Apache-2.0 (this repository's own code: common/opt_core/LICENSE); the release tree's own Triton kernel (no third-party code carried)", "mechanism": "attn.triangle_attention", "name": "flash_triattn"}

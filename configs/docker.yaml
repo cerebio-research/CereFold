@@ -1,0 +1,7 @@
+data_root: /data
+weights_root: /weights
+cache_root: /cache
+envs_root: /opt/cerefold-envs
+tinyprot_cache: /weights/tinyprot
+cpu_workers: 8
+threads_per_gpu: 4

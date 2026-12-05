@@ -1,0 +1,9 @@
+{
+  "dataset": "foldbench_protein",
+  "complexes": 239,
+  "interfaces": 279,
+  "protein_sequences": 321,
+  "manifest_sha256": "22203aa2c92681164f55501fea0310bc4632a45cd2250212ad3f1dd023eccfea",
+  "ok": true,
+  "geometry_validated": true
+}

@@ -1,0 +1,1 @@
+{"exports": {}, "kind": "package", "license": "Apache-2.0 (this repository's own code: common/opt_core/LICENSE); attribution of the AlphaFold 2 reference (Apache-2.0, Copyright 2021 DeepMind Technologies Limited) in the package NOTICE", "mechanism": "attn.pallas_flash_attention", "name": "pallas_attn"}

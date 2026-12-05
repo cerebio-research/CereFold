@@ -1,0 +1,9 @@
+{
+  "dataset": "pxmeter_ab",
+  "complexes": 528,
+  "interfaces": 1209,
+  "protein_sequences": 1051,
+  "manifest_sha256": "2b22447dce0a70c1a315389f0dfd570c2e88b16e7077f8f4bc5d2c7157e75586",
+  "ok": true,
+  "geometry_validated": true
+}

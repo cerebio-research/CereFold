@@ -1,0 +1,19 @@
+# Relative paths resolve against this configuration file's directory.
+data_root: ../data
+weights_root: ../weights
+cache_root: ../.cache
+# Optional; otherwise CEREFOLD_ENVS_DIR or the installation default is used.
+# envs_root: ../.conda/envs
+cpu_workers: 8
+threads_per_gpu: 4
+assets:
+  mol-1-rsi:
+    root: ../weights/mol1
+    # Released checkpoints: mol-1-rsi-v2.pt (default) or mol-1-rsi-v1.pt
+    checkpoint: ../weights/mol-1-rsi-v2.pt
+  protenix-v2-rsi:
+    # Shares the offline CCD caches from cerefold-offline-resources-v1.tar.gz.
+    # Protenix-v2 weights are not distributed; supply your own compatible checkpoint.
+    root: ../weights/mol1
+    checkpoint: ../weights/protenix-v2.pt
+tinyprot_cache: ../weights/tinyprot

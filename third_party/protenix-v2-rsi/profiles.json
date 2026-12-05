@@ -1,0 +1,44 @@
+{
+  "protenix-v2-rsi": {
+    "seeds": [
+      42,
+      66,
+      101,
+      2024,
+      8888
+    ],
+    "mode": "edm",
+    "cycles": 10,
+    "steps": 200,
+    "dtype": "bf16",
+    "samples": 5
+  },
+  "protenix-v2-rsi-distill-v1": {
+    "seeds": [
+      42,
+      520,
+      666,
+      1000,
+      1333
+    ],
+    "mode": "flow_map",
+    "cycles": 4,
+    "steps": 8,
+    "dtype": "bf16",
+    "samples": 5
+  },
+  "protenix-v2-rsi-distill-v2": {
+    "seeds": [
+      42,
+      66,
+      101,
+      2024,
+      8888
+    ],
+    "mode": "flow_map",
+    "cycles": 4,
+    "steps": 8,
+    "dtype": "bf16",
+    "samples": 5
+  }
+}

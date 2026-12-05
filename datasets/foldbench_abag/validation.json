@@ -1,0 +1,9 @@
+{
+  "dataset": "foldbench_abag",
+  "complexes": 113,
+  "interfaces": 172,
+  "protein_sequences": 313,
+  "manifest_sha256": "48024c09ee01af05d72bf6b73bc36dd2043d83e36640f96b5b0791e80040f2c3",
+  "ok": true,
+  "geometry_validated": true
+}

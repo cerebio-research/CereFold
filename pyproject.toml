@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cerefold"
+version = "0.1.0"
+description = "CereFold: standalone multi-GPU inference and benchmark evaluation for Mol-1-RSI"
+requires-python = ">=3.11"
+dependencies = ["PyYAML==6.0.2"]
+
+[project.scripts]
+cerefold = "cerefold.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

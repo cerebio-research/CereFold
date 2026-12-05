@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+/.venv/
+/.conda/
+/.cache/
+/data/
+/weights/
+/results/
+/outputs/
+/build/
+/dist/
+/configs/local.yaml

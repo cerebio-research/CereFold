@@ -1,0 +1,9 @@
+{
+  "dataset": "cofold_arena",
+  "complexes": 378,
+  "interfaces": 378,
+  "protein_sequences": 1064,
+  "manifest_sha256": "b0e69c8fc7404777f56609059627e8196af7b115095618a46c6087da8a4967e7",
+  "ok": true,
+  "geometry_validated": true
+}

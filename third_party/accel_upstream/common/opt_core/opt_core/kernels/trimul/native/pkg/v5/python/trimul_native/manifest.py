@@ -1,0 +1,107 @@
+import hashlib
+import json
+import os
+__all__ = ['ManifestError', 'load', 'save', 'entry', 'verify_unit', 'sha256_file', 'sha256_bytes', 'elf_facts']
+SCHEMA = 1
+
+class ManifestError(RuntimeError):
+
+    def __init__(self, kind, detail=''):
+        RuntimeError.__init__(self, kind + (' (' + detail + ')' if detail else ''))
+        self.kind = kind
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda : f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+def sha256_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+def path(build_dir):
+    return os.path.join(build_dir, 'manifest.json')
+
+def load(build_dir):
+    p = path(build_dir)
+    if not os.path.isfile(p):
+        raise ManifestError('absent', p)
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+def save(build_dir, man):
+    man['schema'] = SCHEMA
+    man.setdefault('package', 'trimul_native')
+    p = path(build_dir)
+    tmp = p + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(man, f, indent=1, sort_keys=True)
+        f.write('\n')
+    os.replace(tmp, p)
+
+def entry(build_dir, unit, arch):
+    man = load(build_dir)
+    e = (man.get('units') or {}).get('%s/%s' % (unit, arch))
+    if e is None:
+        raise ManifestError('no_entry:%s/%s' % (unit, arch))
+    return e
+
+def root_of(build_dir):
+    return os.path.abspath(os.path.join(build_dir, '..'))
+
+def verify_unit(build_dir, unit, arch, check_sources=True, source_root=None):
+    e = entry(build_dir, unit, arch)
+    cub = os.path.join(build_dir, e.get('cubin') or os.path.join(arch, unit + '.cubin'))
+    if not os.path.isfile(cub):
+        raise ManifestError('no_entry:%s/%s' % (unit, arch), '%s absent' % cub)
+    got = sha256_file(cub)
+    if got != e.get('cubin_sha256'):
+        raise ManifestError('cubin_sha256:%s/%s' % (unit, arch), '%s.. != %s..' % (got[:12], str(e.get('cubin_sha256'))[:12]))
+    if check_sources:
+        root = os.path.abspath(source_root) if source_root else root_of(build_dir)
+        for (rel, want) in sorted((e.get('sources') or {}).items()):
+            p = os.path.join(root, rel)
+            if not os.path.isfile(p):
+                raise ManifestError('source_absent:%s' % rel)
+            if sha256_file(p) != want:
+                raise ManifestError('source_sha256:%s' % rel)
+    return e
+
+def elf_facts(cubin_bytes):
+    import struct
+    b = cubin_bytes
+    if len(b) < 64 or b[:4] != b'\x7fELF' or b[4] != 2:
+        return {'elf': False}
+    abi = b[8]
+    e_version = struct.unpack_from('<I', b, 20)[0]
+    e_shoff = struct.unpack_from('<Q', b, 40)[0]
+    e_flags = struct.unpack_from('<I', b, 48)[0]
+    (e_shentsize, e_shnum, e_shstrndx) = struct.unpack_from('<HHH', b, 58)
+    out = {'elf': True, 'osabi': b[7], 'abi_version': abi, 'version': e_version, 'flags': '0x%08x' % e_flags, 'sm': e_flags >> 8 & 255 if abi >= 8 else e_flags & 255}
+    try:
+
+        def shdr(i):
+            o = e_shoff + i * e_shentsize
+            (name, typ) = struct.unpack_from('<II', b, o)
+            (off, size) = struct.unpack_from('<QQ', b, o + 24)
+            return (name, typ, off, size)
+        (_, _, stroff, strsize) = shdr(e_shstrndx)
+        strtab = b[stroff:stroff + strsize]
+        for i in range(e_shnum):
+            (name, typ, off, size) = shdr(i)
+            nm = strtab[name:strtab.find(b'\x00', name)].decode('ascii', 'replace')
+            if nm in ('.note.nv.cuinfo', '.note.nv.tkinfo') and size >= 12:
+                (namesz, descsz, ntype) = struct.unpack_from('<III', b, off)
+                desc = b[off + 12 + (namesz + 3 & ~3):off + 12 + (namesz + 3 & ~3) + descsz]
+                if nm == '.note.nv.cuinfo':
+                    out['cuinfo'] = desc.hex()
+                    if len(desc) >= 8:
+                        out['cuinfo_sm'] = struct.unpack_from('<H', desc, 2)[0]
+                        out['toolkit_version'] = struct.unpack_from('<I', desc, 4)[0]
+                else:
+                    txt = [t.decode('ascii', 'replace') for t in desc[24:].split(b'\x00') if t]
+                    out['tkinfo'] = txt[:4]
+    except Exception:
+        pass
+    return out

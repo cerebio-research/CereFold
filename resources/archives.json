@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "archives": [
+    {
+      "filename": "benchmarks/af3_ab-v1.tar.gz",
+      "bytes": 672577667,
+      "sha256": "a073d624285fb9474b3e207d5bbeafb2f8f39cf32afde7ac7d920b9050922580",
+      "dataset": "af3_ab",
+      "manifest_sha256": "cd7db6c3c1f7b621d53f5ab341a9f0629b7dca21086d17aabfa79488c3900c0c"
+    },
+    {
+      "id": "cerefold-offline-resources",
+      "filename": "cerefold-offline-resources-v1.tar.gz",
+      "bytes": 374174904,
+      "sha256": "557dce1fac5149dd1145cecfaf12e669995b2bb8606ed07c56436e8dbd738241",
+      "contains_checkpoints": false
+    },
+    {
+      "filename": "benchmarks/cofold_arena-v1.tar.gz",
+      "bytes": 2117934456,
+      "sha256": "0d7dec60e8f93cb7db955e4a247519cb1e73fc483766ffb05dfa51350a2f0a06",
+      "dataset": "cofold_arena",
+      "manifest_sha256": "b0e69c8fc7404777f56609059627e8196af7b115095618a46c6087da8a4967e7"
+    },
+    {
+      "filename": "benchmarks/foldbench_abag-v1.tar.gz",
+      "bytes": 702719957,
+      "sha256": "9c74cdf481e33f82ced3a9fc335d19b9457f8760709b4bff1cbd1854a5d8fee4",
+      "dataset": "foldbench_abag",
+      "manifest_sha256": "48024c09ee01af05d72bf6b73bc36dd2043d83e36640f96b5b0791e80040f2c3"
+    },
+    {
+      "filename": "benchmarks/foldbench_ligand-v1.tar.gz",
+      "bytes": 922904184,
+      "sha256": "48c011092c8dd464a2c2ed5abb3afbe543a6e96146b5382e5f460bfe5ae30791",
+      "dataset": "foldbench_ligand",
+      "manifest_sha256": "2e10f68dcce3c13d0c8e22cc32100c650e346ced005c4700bcda746768f0ccdd"
+    },
+    {
+      "filename": "benchmarks/foldbench_protein-v1.tar.gz",
+      "bytes": 399297300,
+      "sha256": "bd334a9fea57c29c91f09069292cb1fec0d152af679fed98a67a240ecbd9308a",
+      "dataset": "foldbench_protein",
+      "manifest_sha256": "22203aa2c92681164f55501fea0310bc4632a45cd2250212ad3f1dd023eccfea"
+    },
+    {
+      "filename": "benchmarks/pxmeter_ab-v1.tar.gz",
+      "bytes": 4147949915,
+      "sha256": "3a822b470a0729279ed85ab0de7ceb9c5bda8a561fd16d53c8e4500f48c1d9a1",
+      "dataset": "pxmeter_ab",
+      "manifest_sha256": "2b22447dce0a70c1a315389f0dfd570c2e88b16e7077f8f4bc5d2c7157e75586"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "LICENSE": "fdd21b6234a05f4f7b625da6368800486bb2c780bd9a3ff2bb560d47c75de1c1",
+  "evaluate.py": "7ae45506e2cf6b18003bcde13ead84e481f2f1f8cbbe67bcdb2c16a0c91214b9",
+  "evaluation/DockQv2/DockQ.py": "c7fed005861acb62e329170b1d2ae060ed0cb62b32bb77dca46f97eaef4a52e5",
+  "evaluation/DockQv2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evaluation/DockQv2/__main__.py": "a2dc944b6fdaeb5c4f3574c452519449505756abbb96e2261179a2b643b57df5",
+  "evaluation/DockQv2/constants.py": "431767db749faa74e2cb876f768cee6e43cfbb30da263725d47d6574fed3ec18",
+  "evaluation/DockQv2/operations.c": "ea88002c01aa25bf9f591d199eb23968b80ec14cf28d2b6dc7ab817119d0e196",
+  "evaluation/DockQv2/operations.pyx": "30f8d89f273796189b10983cb6d9c9b0bee6603472cef7fe4823ca1825910512",
+  "evaluation/DockQv2/operations_nocy.py": "e76216611fd5d901ced99efb38c98c2d53f332091272edde737109f95da5d0d3",
+  "evaluation/DockQv2/parsers.py": "9f7957d3ed01d52e6d41d12bee46e6522d9b939943c9e386eefcdbd1b3d9548b",
+  "evaluation/__init__.py": "4936c00f71e6c52ecc4cf2ff22f85a1ec1324bccd59b41d7d04d9f8e7c2b2705",
+  "evaluation/eval_by_dockqv2.py": "8f31282e7e1a487526df2afad343e9379f23c856f2171fd3501e7ea59fbdb709",
+  "evaluation/eval_by_ost.py": "2334bcb89f76f575dfe233fe3a4fb2a129de8854a4e3c8e990cc44c68e1e6df8",
+  "task_score_summary.py": "1065ec1d984d87ee4401a6a11095abb579e1aa673fa08f7674369d5e78d11f57"
+}

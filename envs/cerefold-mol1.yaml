@@ -1,0 +1,35 @@
+name: cerefold-mol1
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.13
+  - pip=26.1.2
+  - setuptools=82.0.1
+  - wheel=0.47.0
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.7.1+cu126
+      - triton==3.3.1
+      - ninja==1.13.0
+      - cuequivariance==0.10.0
+      - cuequivariance-torch==0.8.0
+      - cuequivariance-ops-cu12==0.8.0
+      - cuequivariance-ops-torch-cu12==0.8.0
+      - numpy==2.4.1
+      - scipy==1.17.1
+      - pandas==2.3.1
+      - rdkit==2025.9.3
+      - biopython==1.85
+      - biotite==1.4.0
+      - ml_collections==1.1.0
+      - optree==0.17.0
+      - networkx==3.6.1
+      - pydantic==2.13.4
+      - PyYAML==6.0.2
+      - requests==2.34.2
+      - tqdm==4.67.1
+      - packaging==26.0
+      - filelock==3.29.4
+      - psutil==7.2.2
+      - scikit-learn==1.7.1

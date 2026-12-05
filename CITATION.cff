@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the RSIP technical report below."
+title: "CereFold: CereBio-RSI research and releases"
+authors:
+  - name: "CereBio Team"
+url: "https://github.com/cerebio-research/CereFold"
+repository-code: "https://github.com/cerebio-research/CereFold"
+preferred-citation:
+  type: report
+  title: "RSIP: A Recursive Research Framework for Antibody-Antigen Structure Prediction"
+  authors:
+    - name: "CereBio Team"
+  institution:
+    name: "CereBio"
+  year: 2026
+  month: 11
+  notes: "Publication file updated December 5, 2026."
+  url: "https://cerebio-research.github.io/RSIP_Technical_Report_Updated_20261205.pdf"

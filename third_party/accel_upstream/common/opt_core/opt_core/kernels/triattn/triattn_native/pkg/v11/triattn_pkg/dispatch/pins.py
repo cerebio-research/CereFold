@@ -1,0 +1,1 @@
+PINS = {'tri': ('triton', 'HEAD'), 'k13': ('dispatch/kernels', 'HEAD'), 'cuda_b': ('cuda_b', '6fb95c4b646'), 'cuda_c': ('cuda_c', 'd424d883727'), 'cuda': ('cuda', '010f83b752a'), 'cuda_80': ('cuda_80', '20bbc5dc491')}

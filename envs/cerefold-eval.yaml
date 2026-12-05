@@ -1,0 +1,22 @@
+name: cerefold-eval
+channels:
+  - conda-forge
+  - aivant
+  - nodefaults
+dependencies:
+  - python=3.9.23
+  - openstructure=2.8.0=py39hbdda60e_1
+  - pip=25.2
+  - setuptools=80.9.0
+  - wheel=0.45.1
+  - pip:
+      - biopython==1.85
+      - lmdb==1.7.5
+      - networkx==3.2.1
+      - numpy==2.0.2
+      - pandas==2.3.3
+      - parallelbar==2.5
+      - requests==2.32.5
+      - rustworkx==0.17.1
+      - scipy==1.13.1
+      - tqdm==4.68.2

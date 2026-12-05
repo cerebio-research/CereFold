@@ -1,0 +1,67 @@
+{
+  "upstream_commit": "f4f62fa6592ae4938d49b1757bea0cfeff9f468e",
+  "upstream_sealed_record": {
+    "cold_serve_ms": {
+      "ceiling": 50.0,
+      "device": "NVIDIA A100-SXM4-80GB",
+      "first_serve": 5.678,
+      "max_new_key": 5.554,
+      "new_n": 5.066,
+      "new_weights": 5.554,
+      "warm_call_median": 0.41
+    },
+    "commit": "b6f2d6e7893",
+    "coverage_waived": [
+      "8.0|f32z|fast|z64_h64|outgoing",
+      "8.0|f32z|fast|z64_h64|incoming",
+      "8.0|f32z|fast|z64_h128|outgoing",
+      "8.0|f32z|fast|z64_h128|incoming",
+      "8.0|f32z|fast|z64_h256|outgoing",
+      "8.0|f32z|fast|z64_h256|incoming",
+      "8.0|f32z|fast|z64_h384|outgoing",
+      "8.0|f32z|fast|z64_h384|incoming",
+      "8.0|f32z|fast|z128_h64|outgoing",
+      "8.0|f32z|fast|z128_h64|incoming",
+      "8.0|f32z|fast|z128_h256|outgoing",
+      "8.0|f32z|fast|z128_h256|incoming",
+      "8.0|f32z|fast|z128_h384|outgoing",
+      "8.0|f32z|fast|z128_h384|incoming",
+      "8.0|f32z|fast|z256_h64|outgoing",
+      "8.0|f32z|fast|z256_h64|incoming",
+      "8.0|f32z|fast|z256_h128|outgoing",
+      "8.0|f32z|fast|z256_h128|incoming",
+      "8.0|f32z|fast|z256_h384|outgoing",
+      "8.0|f32z|fast|z256_h384|incoming",
+      "8.0|f32z|fast|z384_h64|outgoing",
+      "8.0|f32z|fast|z384_h64|incoming",
+      "8.0|f32z|fast|z384_h128|outgoing",
+      "8.0|f32z|fast|z384_h128|incoming",
+      "8.0|f32z|fast|z384_h256|outgoing",
+      "8.0|f32z|fast|z384_h256|incoming",
+      "8.0|f32z|fast|z384_h384|outgoing",
+      "8.0|f32z|fast|z384_h384|incoming"
+    ],
+    "release_note": "python-only: the 256 MiB per (unit,Np) workspace policy extended to the sm_80 member; cubins == 1.2.0 == 1.2.1",
+    "utc": "2026-09-12T09:00:21Z",
+    "version": "1.2.2"
+  },
+  "compiler": {
+    "build": "Build cuda_12.6.r12.6/compiler.35059454_0",
+    "path": "/usr/local/cuda/bin/nvcc",
+    "release": "Cuda compilation tools, release 12.6, V12.6.85"
+  },
+  "arch": "sm_80",
+  "testvectors_sha256_unchanged": "02b55a4c3aec1393eb1fa71aefc00013123048455eb00598afadc541e5c399a2",
+  "numerical_validation": "original_upstream_gate_expected_bytes_passed",
+  "rebound_build_ids": {
+    "trimul_k1_sm80/sm_80": {
+      "old": "d9fc073d88183a1a8c90a1e435d3e721a1064311eba879732766237b828898a4",
+      "new": "f077efa15c258dbbc6dfd345e54708bf2125195c6ffd4c3ebf62467253c8e5f2"
+    },
+    "trimul_k3_sm80/sm_80": {
+      "old": "dc37c9ae449d07a93a3b25d29ed69d7c9eab1fe084955b72295b08d8f4bc83bc",
+      "new": "d0cf137d16a1ce20fbaf63663cfee60de925ca9f562deaa3f0f5d716e447b589"
+    }
+  },
+  "numerical_expectations_unchanged": true
+}

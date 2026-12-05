@@ -1,0 +1,38 @@
+{
+  "mol-1-rsi": {
+    "seeds": [
+      42,
+      66,
+      101,
+      2024,
+      8888
+    ],
+    "cycles": 10,
+    "steps": 200,
+    "samples": 5,
+    "dtype": "fp32",
+    "acceleration": {
+      "MOL_ACCEL": "safe",
+      "MOL_ACCEL_FP32_PRODUCT": "tf32rn",
+      "MOL_ACCEL_FP32_CUBLAS": "1",
+      "MOL_ACCEL_LAYERNORM": "1",
+      "MOL_ACCEL_FUSION": "1",
+      "MOL_ACCEL_FP32_MATMUL": "1",
+      "MOL_ACCEL_FP32_TRUNK": "1",
+      "MOL_ACCEL_CUEQ_TILES": "1",
+      "MOL_ACCEL_APB_TILES": "1",
+      "MOL_ACCEL_OPM": "1",
+      "MOL_ACCEL_APB": "1",
+      "MOL_ACCEL_APB_PRODUCT": "tf32x3",
+      "MOL_ACCEL_TRIATT_PRODUCT": "tf32x3",
+      "MOL_ACCEL_GRAPH": "1",
+      "MOL_ACCEL_GRAPH_RECLAIM": "1",
+      "MOL_ACCEL_GRAPH_MAX_TOKENS": "1200",
+      "MOL_ACCEL_DEADSKIP": "1",
+      "MOL_ACCEL_BLOCK": "0",
+      "MOL_ACCEL_VERIFY": "0",
+      "MOL_ACCEL_GRAPH_VERIFY": "0",
+      "MOL_ACCEL_GRAPH_VERIFY_EXACT": "0"
+    }
+  }
+}

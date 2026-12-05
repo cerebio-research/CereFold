@@ -1,0 +1,18 @@
+{
+  "LICENSE": "35b0e4d4087f55fcecb883390e6a42682475cf2816e8c24d89062154b62f8089",
+  "README.md": "707bc7dc7453ed3e41a4f54434633df71c3c45f51af1b4d96a69e5f34e5a5169",
+  "pyproject.toml": "4be5180791844520f228c748991e4b0e6b4e283d85a811aa256eff5217f08a88",
+  "tinyprot/ccd.py": "7572fa0b884f0ffc7c816299cb5fceca4694262ea52a0329fe88a9b55ecf1296",
+  "tinyprot/chain.py": "3ff8591f170f8d08f5bfc49e798c75d910bac1488207cbd475869e996d927a02",
+  "tinyprot/crop.py": "6888a372bc991ad256d94a3f122e30f5f547971c8b20910cc96a8c6c1d99022b",
+  "tinyprot/feature.py": "4792917e1f2b49610f42a534044febedab0a345f2aa2beb8bb90128021bd46ec",
+  "tinyprot/geometry.py": "cd78a0b4b91d726d74c8034d105f6ce6883e52624c960a0a5b674ad3b6c9807e",
+  "tinyprot/init.py": "31d093849950aadc4e45ee33f9ad2214ca4209b29d87d99dacda5227a7315f0c",
+  "tinyprot/metrics.py": "57e28c400d89dc0e29dae456a78d9e17e80ca32442284bff591809ff449e62c6",
+  "tinyprot/mmcif.py": "b709fbb96c763aed18a91b8d3d736484e4ed027b867c5bfbba631ecd08f8772e",
+  "tinyprot/mmseqs2.py": "18683f1e5e5a0f7d0bbe76ea09e2a15138a8867e09225f663118ef5a87ef66b3",
+  "tinyprot/msa.py": "a1a34e7aac5df1831a31a1b07a002cb16d55b6b0bf1078f63f1d0a824af69b4c",
+  "tinyprot/parsing.py": "5d6c6834e3b453630e12845360d3e040c81be3ffd453f0caa01dedaf1688a7e9",
+  "tinyprot/structure.py": "7db04b4445240b8b986b397cabb0016d910b4e3a87062d965d2c0c87fe3298af",
+  "tinyprot/tokenize.py": "38d00ef0f53c83c288f73eb37e9369489548afe38c021005a57af2d93fcd30e1"
+}

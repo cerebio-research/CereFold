@@ -1,0 +1,13 @@
+CereFold standalone inference and benchmark evaluation
+Copyright 2026 CereFold contributors
+
+Includes code derived from:
+- Protenix (Copyright 2024 ByteDance and/or its affiliates, Apache-2.0)
+- Mol-1 (Copyright 2024 ByteDance and/or its affiliates; modifications Copyright 2026 Molence Bio, Apache-2.0)
+- FoldBench and tinyprot (MIT)
+- Inference acceleration kernels derived from anthropics/uplifting-biomolecular-modeling
+  (Copyright 2026 Anthropic, PBC, Apache-2.0)
+
+Original license and attribution notices are retained; see THIRD_PARTY_NOTICES.md.
+This code license does not grant rights to separately distributed model weights or
+third-party dataset assets.

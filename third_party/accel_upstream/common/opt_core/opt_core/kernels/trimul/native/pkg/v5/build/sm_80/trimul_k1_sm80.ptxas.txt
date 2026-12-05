@@ -1,0 +1,367 @@
+$ nvcc -cubin -arch=sm_80 -O3 -std=c++17 -DNDEBUG --expt-relaxed-constexpr -Xptxas -v -I csrc -I csrc/sm80 -o /tmp/tn_build_jbf98xbk/trimul_k1_sm80.cubin csrc/sm80/trimul_k1_sm80.cu
+csrc/sm80/math_sm80.cuh(263): warning #128-D: loop is not reachable
+    for (int kk = 0; kk < KK; ++kk) {
+    ^
+          detected during:
+            instantiation of "void tm80::row_ln(const tm80::RowRaw<K> &, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with K=256, EXACT=true]" at line 339
+            instantiation of "void tm80::ln_row_load<ZT,K,EXACT>(const ZT *, __nv_bool, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with ZT=__nv_bfloat16, K=256, EXACT=true]" at line 124 of csrc/sm80/trimul_k1_sm80.cu
+            instantiation of "void k1_body<ZT,C,DD,BM,BN,WM,STAGES,EXACT,ZOUT,SIG,OPTS>(const K1Params &) [with ZT=__nv_bfloat16, C=256, DD=512, BM=128, BN=32, WM=32, STAGES=2, EXACT=true, ZOUT=false, SIG=0, OPTS=-1]" at line 269 of csrc/sm80/trimul_k1_sm80.cu
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+csrc/sm80/math_sm80.cuh(263): warning #128-D: loop is not reachable
+    for (int kk = 0; kk < KK; ++kk) {
+    ^
+          detected during:
+            instantiation of "void tm80::row_ln(const tm80::RowRaw<K> &, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with K=64, EXACT=true]" at line 122 of csrc/sm80/trimul_k1_sm80.cu
+            instantiation of "void k1_body<ZT,C,DD,BM,BN,WM,STAGES,EXACT,ZOUT,SIG,OPTS>(const K1Params &) [with ZT=__nv_bfloat16, C=64, DD=128, BM=128, BN=32, WM=32, STAGES=2, EXACT=true, ZOUT=false, SIG=0, OPTS=-1]" at line 270 of csrc/sm80/trimul_k1_sm80.cu
+
+csrc/sm80/math_sm80.cuh(263): warning #128-D: loop is not reachable
+    for (int kk = 0; kk < KK; ++kk) {
+    ^
+          detected during:
+            instantiation of "void tm80::row_ln(const tm80::RowRaw<K> &, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with K=128, EXACT=true]" at line 339
+            instantiation of "void tm80::ln_row_load<ZT,K,EXACT>(const ZT *, __nv_bool, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with ZT=__nv_bfloat16, K=128, EXACT=true]" at line 124 of csrc/sm80/trimul_k1_sm80.cu
+            instantiation of "void k1_body<ZT,C,DD,BM,BN,WM,STAGES,EXACT,ZOUT,SIG,OPTS>(const K1Params &) [with ZT=__nv_bfloat16, C=128, DD=256, BM=128, BN=32, WM=32, STAGES=2, EXACT=true, ZOUT=false, SIG=0, OPTS=-1]" at line 271 of csrc/sm80/trimul_k1_sm80.cu
+
+csrc/sm80/math_sm80.cuh(263): warning #128-D: loop is not reachable
+    for (int kk = 0; kk < KK; ++kk) {
+    ^
+          detected during:
+            instantiation of "void tm80::row_ln(const tm80::RowRaw<K> &, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with K=384, EXACT=true]" at line 339
+            instantiation of "void tm80::ln_row_load<ZT,K,EXACT>(const ZT *, __nv_bool, const float *, const float *, float, int, uint32_t (&)[<expression>]) [with ZT=__nv_bfloat16, K=384, EXACT=true]" at line 124 of csrc/sm80/trimul_k1_sm80.cu
+            instantiation of "void k1_body<ZT,C,DD,BM,BN,WM,STAGES,EXACT,ZOUT,SIG,OPTS>(const K1Params &) [with ZT=__nv_bfloat16, C=384, DD=768, BM=64, BN=16, WM=16, STAGES=2, EXACT=true, ZOUT=false, SIG=0, OPTS=-1]" at line 272 of csrc/sm80/trimul_k1_sm80.cu
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'k1_bf16_c384_h384_bm64_bn16_wm16_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h384_bm64_bn16_wm16_s2_mb3
+    128 bytes stack frame, 68 bytes spill stores, 68 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 128 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h384_bm128_bn16_wm16_s2_mb1' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h384_bm128_bn16_wm16_s2_mb1
+    80 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h384_bm64_bn16_wm16_s3_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h384_bm64_bn16_wm16_s3_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h384_bm64_bn32_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h384_bm64_bn32_wm16_s2_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1t_bf16_c256_h256_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1t_bf16_c256_h256_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1t_bf16_c64_h128_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1t_bf16_c64_h128_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1t_bf16_c64_h64_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1t_bf16_c64_h64_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1t_bf16_c128_h128_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1t_bf16_c128_h128_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c384_h256_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c384_h256_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 12 bytes spill stores, 24 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c384_h128_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c384_h128_bm64_bn16_wm16_s2_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c384_h64_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c384_h64_bm64_bn16_wm16_s2_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c256_h384_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c256_h384_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c256_h128_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c256_h128_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c256_h64_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c256_h64_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h384_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h384_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h256_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h256_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h64_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h64_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c64_h384_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c64_h384_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c64_h256_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c64_h256_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c384_h384_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c384_h384_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 12 bytes spill stores, 24 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c64_h128_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c64_h128_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c64_h64_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c64_h64_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c256_h256_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c256_h256_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c256_h256_bm64_bn32_wm16_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c256_h256_bm64_bn32_wm16_s2_mb3
+    8 bytes stack frame, 8 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 8 bytes cumulative stack size, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1z_f32_c256_h256_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c256_h256_bm128_bn16_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h128_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h128_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h128_bm128_bn16_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h128_bm128_bn16_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h128_bm64_bn16_wm16_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h128_bm64_bn16_wm16_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1z_f32_c128_h128_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1z_f32_c128_h128_bm128_bn16_wm32_s2_mb2
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 196 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c384_h256_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c384_h256_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h256_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h256_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c384_h128_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c384_h128_bm64_bn16_wm16_s2_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h128_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h128_bm64_bn16_wm16_s2_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c384_h64_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c384_h64_bm64_bn16_wm16_s2_mb2
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 64 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h64_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h64_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 4 bytes spill stores, 4 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c256_h384_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c256_h384_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c256_h384_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c256_h384_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c256_h128_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c256_h128_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c256_h128_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c256_h128_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c256_h64_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c256_h64_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c256_h64_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c256_h64_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c128_h384_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h384_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h384_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h384_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c128_h256_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h256_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h256_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h256_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c128_h64_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h64_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h64_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h64_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c64_h384_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c64_h384_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h384_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h384_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c64_h256_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c64_h256_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h256_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h256_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1x_bf16_c256_h256_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1x_bf16_c256_h256_bm128_bn16_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1x_bf16_c384_h384_bm64_bn16_wm16_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1x_bf16_c384_h384_bm64_bn16_wm16_s2_mb3
+    56 bytes stack frame, 52 bytes spill stores, 56 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 56 bytes cumulative stack size, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1x_bf16_c384_h384_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1x_bf16_c384_h384_bm64_bn16_wm16_s2_mb2
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 24 bytes cumulative stack size, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1x_bf16_c128_h128_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1x_bf16_c128_h128_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 163 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1x_bf16_c64_h64_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1x_bf16_c64_h64_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1x_bf16_c256_h256_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1x_bf16_c256_h256_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c384_h384_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c384_h384_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c384_h384_bm64_bn16_wm16_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c384_h384_bm64_bn16_wm16_s2_mb2
+    80 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 80 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h128_bm128_bn64_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h128_bm128_bn64_wm32_s2_mb3
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h128_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h128_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c64_h128_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c64_h128_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h128_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h128_bm128_bn16_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h64_bm128_bn64_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h64_bm128_bn64_wm32_s2_mb3
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h64_bm128_bn32_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h64_bm128_bn32_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c64_h64_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c64_h64_bm128_bn16_wm32_s2_mb4
+    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, used 1 barriers, 144 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c64_h64_bm128_bn16_wm32_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c64_h64_bm128_bn16_wm32_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c256_h256_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c256_h256_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 244 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c256_h256_bm64_bn32_wm16_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c256_h256_bm64_bn32_wm16_s2_mb3
+    24 bytes stack frame, 20 bytes spill stores, 28 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 24 bytes cumulative stack size, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1_f32_c256_h256_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c256_h256_bm128_bn16_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 246 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c256_h256_bm64_bn32_wm16_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c256_h256_bm64_bn32_wm16_s2_mb3
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 24 bytes cumulative stack size, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1_bf16_c256_h256_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c256_h256_bm128_bn16_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c256_h256_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c256_h256_bm128_bn32_wm32_s2_mb2
+    528 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 528 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c128_h128_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h128_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c128_h128_bm128_bn16_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h128_bm128_bn16_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 167 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_f32_c128_h128_bm64_bn16_wm16_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h128_bm64_bn16_wm16_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 464 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function 'k1_f32_c128_h128_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_f32_c128_h128_bm128_bn16_wm32_s2_mb2
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 188 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h128_bm256_bn16_wm32_s2_mb1' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h128_bm256_bn16_wm32_s2_mb1
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 184 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h128_bm128_bn32_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h128_bm128_bn32_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h128_bm128_bn32_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h128_bm128_bn32_wm32_s2_mb2
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 183 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h128_bm64_bn16_wm16_s2_mb4' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h128_bm64_bn16_wm16_s2_mb4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 125 registers, used 1 barriers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h128_bm128_bn16_wm32_s2_mb2' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h128_bm128_bn16_wm32_s2_mb2
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 184 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function 'k1_bf16_c128_h128_bm128_bn16_wm32_s2_mb3' for 'sm_80'
+ptxas info    : Function properties for k1_bf16_c128_h128_bm128_bn16_wm32_s2_mb3
+    272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 272 bytes cumulative stack size, 464 bytes cmem[0]

@@ -1,0 +1,9 @@
+{
+  "dataset": "af3_ab",
+  "complexes": 71,
+  "interfaces": 166,
+  "protein_sequences": 165,
+  "manifest_sha256": "cd7db6c3c1f7b621d53f5ab341a9f0629b7dca21086d17aabfa79488c3900c0c",
+  "ok": true,
+  "geometry_validated": true
+}

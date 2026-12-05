@@ -1,0 +1,22 @@
+**/.git
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/*.egg-info
+.venv
+.conda
+.cache
+data
+weights
+assets
+results
+outputs
+build
+dist
+*.tar
+*.tar.gz
+configs/local.yaml
+# Native kernel runtime cubins live in these versioned build directories.
+!third_party/**/build
+!third_party/**/build/**

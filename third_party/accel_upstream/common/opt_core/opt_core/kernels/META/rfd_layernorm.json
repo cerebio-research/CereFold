@@ -1,0 +1,1 @@
+{"exports": {}, "kind": "module", "license": "in-house Triton row-LayerNorm kernel of a kit's fast tier (no third-party kernel bytes); Triton itself is MIT", "mechanism": "norm.row_layernorm (fp32 last-dim LayerNorm, one Triton program per row, biased variance, fp32 accumulation, no atomics)", "name": "rfd_layernorm"}
