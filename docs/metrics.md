@@ -2,10 +2,12 @@
 
 | Dataset | Sampling | Unit | Rank / Best | Success Criterion |
 | --- | --- | --- | --- | --- |
-| FoldBench ABAG / Protein–Protein | 5 seeds (`42, 66, 101, 2024, 8888`) × 5 samples | interface | highest `ranking_score` / largest DockQ | DockQ ≥ 0.23 |
+| FoldBench ABAG / Protein–Protein | 5 seeds × 5 samples | interface | highest `ranking_score` / largest DockQ | DockQ ≥ 0.23 |
 | FoldBench Protein–Ligand | 5 seeds × 5 samples | interface | highest `ranking_score` / smallest LRMSD | LRMSD < 2 Å **and** lDDT-PLI > 0.8 |
 | CoFold-Arena | seed `42` × 5 samples | target | TOP-1 by `0.8 × ipTM + 0.2 × pTM` | DockQ bins (`0.23 / 0.49 / 0.80`) |
 | AF3-AB / PXMeter-AB | 5 seeds × 5 samples | interface | FoldBench-style Rank / Best | DockQ ≥ 0.23 |
+
+All FoldBench panels use `42, 2021, 333, 69, 1221` for Mol-1-RSI (v1 and v2) and `42, 66, 101, 2024, 8888` for Protenix-v2-RSI by default. AF3-AB and PXMeter-AB use the latter list for both models. When the seed lists differ, the `seeds` field in `run.json` and `summary.json` maps model names to their respective lists. Otherwise it holds a single shared list.
 
 ## Protein–protein and antibody–antigen scoring (OST 2.8)
 

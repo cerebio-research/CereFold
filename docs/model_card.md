@@ -21,7 +21,7 @@ The bundled acceleration kernels target Linux `x86_64` on NVIDIA A100 (`sm80`, 8
 ## Evaluation scope and limitations
 
 - Benchmark panels, template date cutoffs, and feature formats are documented in [assets.md](assets.md); scoring rules and aggregation definitions are documented in [metrics.md](metrics.md).
-- Default benchmark seeds are `42, 66, 101, 2024, 8888` for FoldBench / AF3-AB / PXMeter-AB and `42` for CoFold-Arena, with 5 samples per seed.
+- FoldBench uses `42, 2021, 333, 69, 1221` for both Mol-1-RSI checkpoints and `42, 66, 101, 2024, 8888` for Protenix-v2-RSI. Both models use `42, 66, 101, 2024, 8888` on AF3-AB and PXMeter-AB and `42` on CoFold-Arena. Each seed produces 5 samples by default.
 - Very large complexes can exceed 80 GB VRAM in FP32 and are recorded as whole-complex CUDA OOM exclusions in `REPORT.md` and `summary.json`.
 - Training-set overlap can vary by benchmark panel; results should be interpreted alongside panel-specific release-date cutoffs and homology considerations rather than assumed strictly zero-overlap across all panels.
 
