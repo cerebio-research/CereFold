@@ -194,7 +194,9 @@ Use `--stage predict`, `evaluate`, or `summarize` to run a single stage, `cerefo
 
 [Evaluation source](src/cerefold/) · [Frozen dataset manifests](datasets/) · [Scoring definitions](docs/metrics.md) · [Verification protocol](docs/validation.md)
 
-The offline evaluation framework schedules resident multi-GPU workers across `CUDA_VISIBLE_DEVICES` with whole-complex CUDA OOM isolation, runs OpenStructure 2.8 / FoldBench and `tinyprot` scoring in an isolated Python 3.9 environment, verifies candidate coverage against frozen panel manifests, and generates `REPORT.md` and `summary.json`. Default benchmark seeds are `42, 66, 101, 2024, 8888` on FoldBench / AF3-AB / PXMeter-AB and `42` on CoFold-Arena (5 samples per seed).
+The offline evaluation framework schedules resident multi-GPU workers across `CUDA_VISIBLE_DEVICES` with whole-complex CUDA OOM isolation, runs OpenStructure 2.8 / FoldBench and `tinyprot` scoring in an isolated Python 3.9 environment, verifies candidate coverage against frozen panel manifests, and generates `REPORT.md` and `summary.json`.
+
+On all three FoldBench panels, **Mol-1-RSI v1 and v2** default to `42, 2021, 333, 69, 1221` with 5 samples per seed. Protenix-v2-RSI on FoldBench and both models on AF3-AB and PXMeter-AB use `42, 66, 101, 2024, 8888`. CoFold-Arena uses `42`. With `--model all`, each model keeps its defaults unless you supply a shared list with `--seeds`.
 
 ```bash
 # Source, manifest, and unit-test verification (CPU only)
