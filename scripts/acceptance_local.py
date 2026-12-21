@@ -41,8 +41,9 @@ def run_checks(args):
         "--complex-ids", args.complex_id,
     ]
 
-    def command(folder, model, seeds, stage="all"):
-        return [*base, "--model", model, "--seeds", seeds, "--stage", stage, "--output", str(folder)]
+    def command(folder, model, seeds=None, stage="all"):
+        override = ["--seeds", seeds] if seeds is not None else []
+        return [*base, "--model", model, *override, "--stage", stage, "--output", str(folder)]
 
     def invoke(cmd, name, device=None, expected=0):
         env = dict(os.environ, CEREFOLD_ROOT=str(ROOT))
@@ -62,7 +63,7 @@ def run_checks(args):
     if args.part in ("all", "reproducibility"):
         multi = output / "multi"
         single = output / "single"
-        invoke(command(multi, "all", "42,66,101,2024,8888"), "multi")
+        invoke(command(multi, "all"), "multi")
         invoke(command(single, "all", "42"), "single", one)
         compared = {}
         for model in MODELS:
@@ -77,7 +78,7 @@ def run_checks(args):
                 raise RuntimeError(f"{model}: feature tensors or model-call audit differs")
             compared[model] = {"candidate_files": len(files), "byte_identical": True, "audit_identical": True}
         before = snapshot(multi / "predictions")
-        invoke(command(multi, "all", "42,66,101,2024,8888"), "resume-complete", "")
+        invoke(command(multi, "all"), "resume-complete", "")
         if snapshot(multi / "predictions") != before:
             raise RuntimeError("A completed resume rewrote prediction files")
         result["checks"]["single_multi_gpu"] = compared
@@ -85,7 +86,7 @@ def run_checks(args):
 
     if args.part in ("all", "recovery"):
         folder = output / "recovery"
-        cmd = command(folder, "mol-1-rsi", "42,66,101,2024,8888")
+        cmd = command(folder, "mol-1-rsi")
         env = dict(os.environ, CEREFOLD_ROOT=str(ROOT), CUDA_VISIBLE_DEVICES=one)
         with (output / "interrupt.log").open("w") as log:
             process = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT)
