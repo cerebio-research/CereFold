@@ -12,7 +12,7 @@ from unittest.mock import patch
 os.environ.setdefault("CEREFOLD_ROOT", str(Path(__file__).resolve().parents[1]))
 from cerefold.cli import MODELS
 from cerefold.common import file_hash
-from cerefold.config import CHECKPOINT_SHA256, PRESETS, SEEDS, preset, resolve_sampling
+from cerefold.config import CHECKPOINT_SHA256, PRESETS, default_seeds, preset, resolve_sampling
 from cerefold.dataset import verify_entry
 from cerefold.queue import Queue
 from cerefold.report import metrics, select_candidates, validated_scores
@@ -21,11 +21,18 @@ from cerefold.worker import native_arguments
 
 
 class PresetTests(unittest.TestCase):
-    def test_models_and_uniform_default_seeds(self):
+    def test_models_and_default_seeds(self):
         self.assertEqual(MODELS, ("mol-1-rsi", "protenix-v2-rsi"))
         self.assertEqual(set(PRESETS), set(MODELS))
         self.assertEqual(set(CHECKPOINT_SHA256), {"mol-1-rsi-v1", "mol-1-rsi-v2"})
-        self.assertEqual(SEEDS, [42, 66, 101, 2024, 8888])
+        mol = [42, 2021, 333, 69, 1221]
+        original = [42, 66, 101, 2024, 8888]
+        for dataset in ("foldbench_abag", "foldbench_protein", "foldbench_ligand"):
+            self.assertEqual(default_seeds(dataset, ["mol-1-rsi"]), mol)
+            self.assertEqual(default_seeds(dataset, ["protenix-v2-rsi"]), original)
+        for dataset in ("af3_ab", "pxmeter_ab"):
+            self.assertEqual(default_seeds(dataset, list(MODELS)), original)
+        self.assertEqual(default_seeds("cofold_arena", list(MODELS)), [42])
 
     def test_native_arguments_for_mol1_and_protenix(self):
         settings = {
@@ -100,6 +107,29 @@ class PresetTests(unittest.TestCase):
 
 
 class QueueTests(unittest.TestCase):
+    def test_mixed_foldbench_seeds_survive_resume_and_validate_per_model(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seeds = default_seeds("foldbench_abag", list(MODELS))
+            queue = Queue(root / "tasks.json")
+            queue.initialize(MODELS, ["a"], seeds)
+            queue = Queue(root / "tasks.json")
+            settings = dict(dataset="foldbench_abag", seeds=seeds, n_sample=1, complex_ids=["a"], fingerprint="x")
+            targets = [dict(pdb_id="a", interface_chain_id_1="A", interface_chain_id_2="B")]
+            for model, expected in [
+                ("mol-1-rsi", [42, 2021, 333, 69, 1221]),
+                ("protenix-v2-rsi", [42, 66, 101, 2024, 8888]),
+            ]:
+                rows = []
+                while task := queue.claim(model, "0"):
+                    rows.append(dict(complex_id="a", chain1="A", chain2="B", seed=task["seed"], sample=0))
+                    queue.finish(task, "done")
+                self.assertEqual([row["seed"] for row in rows], expected)
+                folder = root / "evaluation" / model
+                folder.mkdir(parents=True)
+                (folder / "scores.json").write_text(json.dumps(dict(fingerprint="x", rows=rows)))
+                self.assertEqual(validated_scores(root, settings, model, set(), targets), rows)
+
     def test_concurrent_claims_are_unique_and_oom_excludes_whole_complex(self):
         with tempfile.TemporaryDirectory() as directory:
             queue = Queue(Path(directory) / "tasks.json")
