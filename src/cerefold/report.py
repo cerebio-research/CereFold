@@ -9,6 +9,7 @@ from pathlib import Path
 import random
 
 from .common import now, write_json
+from .config import seeds_for_model
 
 
 def select_candidates(rows, ligand=False, arena=False):
@@ -110,11 +111,12 @@ def validated_scores(run_dir, settings, model, excluded, targets):
     value = json.loads((run_dir / "evaluation" / model / "scores.json").read_text())
     if value["fingerprint"] != settings["fingerprint"]:
         raise ValueError("Scoring fingerprint differs from run")
+    seeds = seeds_for_model(settings["seeds"], model)
     expected = {
         (r["pdb_id"], r["interface_chain_id_1"], r["interface_chain_id_2"], seed, sample)
         for r in targets
         if r["pdb_id"] in settings["complex_ids"] and r["pdb_id"] not in excluded
-        for seed in settings["seeds"]
+        for seed in seeds
         for sample in range(settings["n_sample"])
     }
     if settings["dataset"] == "cofold_arena":
@@ -122,7 +124,7 @@ def validated_scores(run_dir, settings, model, excluded, targets):
             (cid, "Ab", "Ag", seed, sample)
             for cid in settings["complex_ids"]
             if cid not in excluded
-            for seed in settings["seeds"]
+            for seed in seeds
             for sample in range(settings["n_sample"])
         }
     actual = [(r["complex_id"], r["chain1"], r["chain2"], r["seed"], r["sample"]) for r in value["rows"]]

@@ -16,7 +16,7 @@ from .config import (
     BACKEND_DIR,
     BACKEND_ENV,
     MODEL_CHECKPOINT_SHA256,
-    SEEDS,
+    default_seeds,
     load_config,
     preset,
     resolve_sampling,
@@ -379,10 +379,15 @@ def prepare(args, local: dict, run_dir: Path) -> dict:
     full_eligible = len(set(manifest["complex_ids"]) - excluded)
     if not ids:
         raise ValueError("No eligible complexes remain after evaluation exclusions")
-    seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else ([42] if args.dataset == "cofold_arena" else SEEDS)
-    if not seeds or len(seeds) != len(set(seeds)) or any(not 0 <= s < 2**32 for s in seeds) or args.samples < 1:
-        raise ValueError("Seeds must be unique uint32 values and samples must be positive")
     models = list(MODELS) if args.model == "all" else [args.model]
+    defaults = default_seeds(args.dataset, models)
+    seeds = defaults
+    if args.seeds is not None:
+        seeds = [int(s) for s in args.seeds.split(",")]
+        if len(seeds) != len(set(seeds)) or any(not 0 <= s < 2**32 for s in seeds):
+            raise ValueError("Seeds must be unique uint32 values")
+    if args.samples < 1:
+        raise ValueError("Samples must be positive")
     mol_accel = getattr(args, "mol_acceleration", "accelerated")
     sampling = resolve_sampling(
         sampler_mode=getattr(args, "sampler", "edm"),
@@ -449,7 +454,7 @@ def prepare(args, local: dict, run_dir: Path) -> dict:
         "full_eligible_complexes": full_eligible,
         "full_dataset_complexes": len(manifest["complex_ids"]),
         "standard_sampling": (
-            seeds == ([42] if args.dataset == "cofold_arena" else SEEDS)
+            seeds == defaults
             and args.samples == 5
             and not sampling_controls_enabled(sampling)
         ),

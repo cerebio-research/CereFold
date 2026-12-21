@@ -204,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--dataset", choices=DATASETS, required=True)
     run.add_argument("--model", choices=("all", *MODELS), default="mol-1-rsi")
     run.add_argument("--output", type=Path, required=True)
-    run.add_argument("--seeds", help="Comma-separated uint32 seeds; defaults follow the dataset protocol")
+    run.add_argument("--seeds", help="Comma-separated uint32 seeds overriding the defaults for all selected models")
     run.add_argument("--samples", type=int, default=5)
     run.add_argument("--limit", type=int)
     run.add_argument("--complex-ids", help="Comma-separated subset, explicitly marked in the report")

@@ -78,6 +78,7 @@ SAMPLING_DEFAULTS = {
 }
 
 SEEDS = [42, 66, 101, 2024, 8888]
+MOL1_FOLDBENCH_SEEDS = [42, 2021, 333, 69, 1221]
 
 CHECKPOINT_SHA256 = {
     "mol-1-rsi-v1": "b1eebcbdc9d0ee8532c58f3659ea6ca38eb700c750a61e4cfa5d255e13816690",
@@ -96,6 +97,21 @@ DATASETS = (
     "af3_ab",
     "pxmeter_ab",
 )
+
+
+def default_seeds(dataset: str, models: list[str]) -> list[int] | dict[str, list[int]]:
+    """Keep the shared list format unless the selected models use different seeds."""
+    if dataset == "cofold_arena":
+        return [42]
+    if not dataset.startswith("foldbench_"):
+        return SEEDS
+    by_model = {m: MOL1_FOLDBENCH_SEEDS if m == "mol-1-rsi" else SEEDS for m in models}
+    first = by_model[models[0]]
+    return first if all(seeds == first for seeds in by_model.values()) else by_model
+
+
+def seeds_for_model(seeds: list[int] | dict[str, list[int]], model: str) -> list[int]:
+    return seeds[model] if isinstance(seeds, dict) else seeds
 
 
 def load_config(path: Path) -> dict:

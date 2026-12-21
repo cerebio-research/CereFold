@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 
 from .common import now, write_json
+from .config import seeds_for_model
 
 
 class Queue:
@@ -19,15 +20,15 @@ class Queue:
                 self._tasks[key] = dict(row, seed=int(row["seed"]))
 
     def _save(self) -> None:
-        ordered = [self._tasks[k] for k in sorted(self._tasks)]
-        write_json(self.path, ordered)
+        # Preserve the protocol's seed order across restarts.
+        write_json(self.path, list(self._tasks.values()))
 
     def initialize(self, models, ids, seeds) -> None:
         with self._lock:
             ts = now()
             for model in models:
-                for cid in ids:
-                    for seed in seeds:
+                for cid in sorted(ids):
+                    for seed in seeds_for_model(seeds, model):
                         key = (model, cid, int(seed))
                         if key not in self._tasks:
                             self._tasks[key] = {
@@ -47,8 +48,7 @@ class Queue:
 
     def claim(self, model: str, device: str) -> dict | None:
         with self._lock:
-            for key in sorted(self._tasks):
-                row = self._tasks[key]
+            for row in self._tasks.values():
                 if row["model"] == model and row["state"] == "pending":
                     row["state"] = "running"
                     row["device"] = device

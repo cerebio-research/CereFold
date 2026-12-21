@@ -8,6 +8,7 @@ import subprocess
 
 from .cli import release_root
 from .common import write_json
+from .config import seeds_for_model
 from .predictions import candidates
 from .runtime import BOOTSTRAP, child_environment
 
@@ -18,6 +19,7 @@ def evaluate(run_dir: Path, settings: dict, queue):
     for row in targets:
         by_id.setdefault(row["pdb_id"], []).append(row)
     for model in settings["models"]:
+        seeds = seeds_for_model(settings["seeds"], model)
         states = queue.rows(model)
         if any(r["state"] not in ("done", "oom") for r in states):
             raise RuntimeError("Prediction is incomplete; scoring cannot produce a success rate")
@@ -26,7 +28,7 @@ def evaluate(run_dir: Path, settings: dict, queue):
         for cid in settings["complex_ids"]:
             if cid in excluded:
                 continue
-            for seed in settings["seeds"]:
+            for seed in seeds:
                 for candidate in candidates(run_dir / "predictions" / model, cid, seed, settings["n_sample"]):
                     jobs.append({**candidate, "interfaces": by_id[cid]})
         folder = run_dir / "evaluation" / model
@@ -52,7 +54,7 @@ def evaluate(run_dir: Path, settings: dict, queue):
         score = json.loads(score_path.read_text())
         expected = (
             sum(len(by_id[cid]) for cid in settings["complex_ids"] if cid not in excluded)
-            * len(settings["seeds"])
+            * len(seeds)
             * settings["n_sample"]
         )
         if score["fingerprint"] != settings["fingerprint"] or len(score["rows"]) != expected:
